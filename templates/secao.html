@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="UTF-8"><title>Seção</title></head>
+<body><h2>Registrar Atendimento</h2>
+<form method="POST">
+ID do Visitante: <input name="id"><br>
+Nome da sua seção: <input name="secao"><br>
+Início: <input type="time" name="inicio"><br>
+Fim: <input type="time" name="fim"><br>
+<input type="submit" value="Salvar Atendimento"></form>
+<h2>Visitantes Presentes</h2><ul>
+{% for v in visitantes %}
+<li>ID {{ v[0] }} - {{ v[1] }}</li>
+{% endfor %}
+</ul>
+<a href="/logout">Sair</a>
+</body></html>

@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="UTF-8"><title>RP</title></head>
+<body><h2>Registrar Entrada</h2>
+<form method="POST">
+Nome: <input name="nome"><br>
+Documento: <input name="documento"><br>
+Seções pretendidas: <input name="secoes"><br>
+Entrada: <input type="time" name="entrada"><br>
+<input type="submit" value="Registrar"></form>
+<h2>Visitantes Ativos</h2><ul>
+{% for v in visitantes %}
+<li>{{ v[1] }} - <form method="POST" action="/registrar_saida/{{ v[0] }}">
+Saída: <input type="time" name="saida">
+<button type="submit">Confirmar Saída</button></form></li>
+{% endfor %}
+</ul>
+<a href="/relatorio">Gerar Relatório</a> | <a href="/resetar">Resetar Dia</a> | <a href="/logout">Sair</a>
+</body></html>
